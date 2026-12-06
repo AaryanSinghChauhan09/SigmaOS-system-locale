@@ -8,3 +8,6 @@ description = "SigmaOS system-locale component SigmaOS-native component"
 [lib]
 name = "sigmaos_system_locale"
 path = "src/lib.rs"
+
+[dev-dependencies]
+tempfile = "3"

@@ -70,9 +70,14 @@ pub fn set(text: &str, key: &str, value: &str) -> Result<String, String> {
     let mut out = String::new();
     let mut replaced = false;
     for line in text.lines() {
-        if !replaced && key_at(line) == Some(key) {
-            out.push_str(&format!("{key}={value}\n"));
-            replaced = true;
+        if key_at(line) == Some(key) {
+            if !replaced {
+                out.push_str(&format!("{key}={value}\n"));
+                replaced = true;
+            }
+            // Drop later duplicates — shell sourcing applies the LAST
+            // assignment, so a stale duplicate would silently override
+            // the value just written.
         } else {
             out.push_str(line);
             out.push('\n');
@@ -152,6 +157,15 @@ mod tests {
         let out = set("# only a comment\n", "LANG", "C.UTF-8").unwrap();
         assert!(out.contains("LANG=C.UTF-8"));
         assert!(out.starts_with("# only a comment"));
+    }
+
+    #[test]
+    fn set_drops_duplicate_assignments_aaa() {
+        // A stale later assignment would override the new value when
+        // the file is shell-sourced — duplicates must be removed.
+        let text = "LANG=C\nLC_TIME=UTC\nLANG=en_US.UTF-8\n";
+        let out = set(text, "LANG", "fr_FR.UTF-8").unwrap();
+        assert_eq!(out, "LANG=fr_FR.UTF-8\nLC_TIME=UTC\n");
     }
 
     #[test]

@@ -1,6 +1,6 @@
 ---
 name: sigmaos-system-locale-maintenance
-description: Maintain SigmaOS-system-locale (system): Locale & language selector
+description: "Maintain SigmaOS-system-locale (system): Locale & language selector"
 ---
 
 # SigmaOS-system-locale Maintenance & Parity Skill

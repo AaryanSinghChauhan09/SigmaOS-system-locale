@@ -1,7 +1,7 @@
 # SigmaOS-system-locale
 
 - **Description:** Locale & language selector
-- **Language:** Rust · **Maturity:** implemented
+- **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 3 source file(s), ~389 non-empty LOC
 - **Tests:** `tests/` present
 - **Depends on:** `SigmaOS-common`, `SigmaOS-system`

@@ -13,4 +13,4 @@ provides = []
 depends_on = ["SigmaOS-common", "SigmaOS-system"]
 
 [maturity]
-status = "implemented"
+status = "Implemented"

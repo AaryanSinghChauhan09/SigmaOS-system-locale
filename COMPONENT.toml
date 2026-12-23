@@ -1,6 +1,7 @@
 [component]
 name = "SigmaOS-system-locale"
 description = "Locale & language selector"
+language = "rust"
 license = "GPL-3.0-or-later"
 version = "0.1.0"
 tier = 0
@@ -15,3 +16,4 @@ depends_on = ["SigmaOS-common", "SigmaOS-system"]
 
 [maturity]
 status = "Implemented"
+test_evidence = "component-ci workflow runs fmt/clippy/build/test"
